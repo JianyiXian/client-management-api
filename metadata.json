@@ -1,0 +1,5 @@
+{
+  "name": "Client Management System",
+  "description": "A robust Node.js and Express backend for managing clients, featuring MongoDB integration and a clean MVC architecture.",
+  "requestFramePermissions": []
+}
