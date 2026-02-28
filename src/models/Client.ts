@@ -1,6 +1,7 @@
 import mongoose, { Schema, Document } from 'mongoose';
 
 export interface IFamilyMember {
+  _id?: string;
   relationship: string;
   firstName: string;
   lastName: string;

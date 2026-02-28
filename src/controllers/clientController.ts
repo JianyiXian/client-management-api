@@ -64,3 +64,61 @@ export const deleteClient = async (req: Request, res: Response) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+// Add a family member to a client
+export const addFamilyMember = async (req: Request, res: Response) => {
+  try {
+    const client = await Client.findById(req.params.id);
+    if (!client) {
+      return res.status(404).json({ message: 'Client not found' });
+    }
+    client.familyMembers.push(req.body);
+    const updatedClient = await client.save();
+    res.status(200).json(updatedClient);
+  } catch (error: any) {
+    res.status(400).json({ message: error.message });
+  }
+};
+
+// Update a family member
+export const updateFamilyMember = async (req: Request, res: Response) => {
+  try {
+    const client = await Client.findById(req.params.id);
+    if (!client) {
+      return res.status(404).json({ message: 'Client not found' });
+    }
+
+    const member = (client.familyMembers as any).id(req.params.memberId);
+    if (!member) {
+      return res.status(404).json({ message: 'Family member not found' });
+    }
+
+    member.set(req.body);
+    const updatedClient = await client.save();
+    res.status(200).json(updatedClient);
+  } catch (error: any) {
+    res.status(400).json({ message: error.message });
+  }
+};
+
+// Delete a family member
+export const deleteFamilyMember = async (req: Request, res: Response) => {
+  try {
+    const client = await Client.findById(req.params.id);
+    if (!client) {
+      return res.status(404).json({ message: 'Client not found' });
+    }
+
+    const member = (client.familyMembers as any).id(req.params.memberId);
+    if (!member) {
+      return res.status(404).json({ message: 'Family member not found' });
+    }
+
+    member.deleteOne();
+    const updatedClient = await client.save();
+    res.status(200).json(updatedClient);
+  } catch (error: any) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
