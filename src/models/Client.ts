@@ -60,12 +60,15 @@ const phoneSetter = (val: string) => {
 };
 
 const dateSetter = (val: any) => {
-  if (typeof val === 'string' && /^\d{8}$/.test(val)) {
-    const month = parseInt(val.slice(0, 2)) - 1;
-    const day = parseInt(val.slice(2, 4));
-    const year = parseInt(val.slice(4, 8));
-    const date = new Date(year, month, day);
-    if (!isNaN(date.getTime())) return date;
+  if (typeof val === 'string') {
+    const digits = val.replace(/\D/g, '');
+    if (digits.length === 8) {
+      const month = parseInt(digits.slice(0, 2)) - 1;
+      const day = parseInt(digits.slice(2, 4));
+      const year = parseInt(digits.slice(4, 8));
+      const date = new Date(year, month, day);
+      if (!isNaN(date.getTime())) return date;
+    }
   }
   return val;
 };
@@ -80,7 +83,7 @@ const clientSchema: Schema = new Schema({
     set: ssnSetter,
     validate: {
       validator: (v: string) => /^\d{3}-\d{2}-\d{4}$/.test(v),
-      message: (props: any) => `${props.value} is not a valid 9-digit SSN!`
+      message: (props: any) => `SSN "${props.value}" is invalid. It must be exactly 9 digits.`
     }
   },
   dob: { type: Date, required: true, set: dateSetter },
@@ -90,7 +93,7 @@ const clientSchema: Schema = new Schema({
     set: phoneSetter,
     validate: {
       validator: (v: string) => /^\d{3}-\d{3}-\d{4}$/.test(v),
-      message: (props: any) => `${props.value} is not a valid 10-digit phone number!`
+      message: (props: any) => `Phone number "${props.value}" is invalid. It must be exactly 10 digits.`
     }
   },
   email: { type: String, required: true },
@@ -117,7 +120,7 @@ const clientSchema: Schema = new Schema({
       set: ssnSetter,
       validate: {
         validator: (v: string) => /^\d{3}-\d{2}-\d{4}$/.test(v),
-        message: (props: any) => `${props.value} is not a valid 9-digit SSN!`
+        message: (props: any) => `Family member SSN "${props.value}" is invalid. It must be exactly 9 digits.`
       }
     },
   }],
